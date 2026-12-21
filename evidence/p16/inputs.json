@@ -1,0 +1,478 @@
+{
+  "protocol": "V05.1",
+  "strategy_order": {
+    "forward": [
+      "А",
+      "Б",
+      "В"
+    ],
+    "reverse": [
+      "В",
+      "Б",
+      "А"
+    ]
+  },
+  "code_sha256": "6fedaece4d5171d4c0d3a4813cbee9cbf25a3f27e302dde018e84c1babab544f",
+  "graph": {
+    "catalog_version": "a7950e43340753d3cfe4025b8da948b23a8b215af0c02c27cda9034e06e63be5",
+    "pbf_sha256": "074c181f7652686432202dd8709be78faa9f7d188889c3985c623735336b652f",
+    "base_image": "ghcr.io/project-osrm/osrm-backend:v6.0.0@sha256:729461bcc9ae9e6aafa92c0f93db9b060a32e85d5e72092c01ae4a4a9f1eb564",
+    "profile": "car.lua",
+    "algorithm": "mld"
+  },
+  "units": {
+    "time": "s",
+    "distance": "m",
+    "coordinates": "longitude, latitude"
+  },
+  "gps_interval_s": 5,
+  "offer_ttl_s": 15.0,
+  "direct_speed_kmh": 25,
+  "max_pickup_s": 1800,
+  "points": {
+    "lenina-3a": [
+      41.4019271,
+      54.9386972
+    ],
+    "moskovskaya-67": [
+      41.3663997,
+      54.946207
+    ],
+    "oktyabrskaya-8": [
+      41.4039353,
+      54.9250643
+    ],
+    "sobornaya-13": [
+      41.388401,
+      54.9365614
+    ],
+    "sobornaya-13b": [
+      41.3891433,
+      54.9370969
+    ],
+    "sobornaya-17": [
+      41.3902133,
+      54.9379263
+    ],
+    "sovetskaya-134": [
+      41.4095532,
+      54.9470105
+    ],
+    "sovetskaya-17": [
+      41.3942455,
+      54.9393616
+    ],
+    "sovetskaya-18": [
+      41.3953401,
+      54.9393785
+    ],
+    "zagorodnaya-13": [
+      41.3558871,
+      54.9506143
+    ]
+  },
+  "scenarios": [
+    {
+      "scenario_id": 1,
+      "drivers": [
+        {
+          "driver_id": 1,
+          "origin": "sovetskaya-17",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 201,
+          "user_id": 101,
+          "response": "accept"
+        },
+        {
+          "driver_id": 2,
+          "origin": "lenina-3a",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 202,
+          "user_id": 102,
+          "response": "accept"
+        },
+        {
+          "driver_id": 3,
+          "origin": "moskovskaya-67",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 203,
+          "user_id": 103,
+          "response": "accept"
+        },
+        {
+          "driver_id": 4,
+          "origin": "zagorodnaya-13",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 204,
+          "user_id": 104,
+          "response": "accept"
+        }
+      ],
+      "requests": [
+        {
+          "request_id": 1,
+          "passenger_id": 10,
+          "pickup": "sobornaya-13b",
+          "destination": "sovetskaya-134",
+          "registered_at": 0
+        }
+      ],
+      "delay": null
+    },
+    {
+      "scenario_id": 2,
+      "drivers": [
+        {
+          "driver_id": 1,
+          "origin": "oktyabrskaya-8",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 201,
+          "user_id": 101,
+          "response": "accept"
+        },
+        {
+          "driver_id": 2,
+          "origin": "sovetskaya-134",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 202,
+          "user_id": 102,
+          "response": "accept"
+        },
+        {
+          "driver_id": 3,
+          "origin": "zagorodnaya-13",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 203,
+          "user_id": 103,
+          "response": "accept"
+        }
+      ],
+      "requests": [
+        {
+          "request_id": 1,
+          "passenger_id": 10,
+          "pickup": "sobornaya-13b",
+          "destination": "sovetskaya-134",
+          "registered_at": 0
+        }
+      ],
+      "delay": null
+    },
+    {
+      "scenario_id": 3,
+      "drivers": [
+        {
+          "driver_id": 1,
+          "origin": "moskovskaya-67",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 201,
+          "user_id": 101,
+          "response": "accept"
+        },
+        {
+          "driver_id": 2,
+          "origin": "lenina-3a",
+          "dropoff": "sovetskaya-17",
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 202,
+          "user_id": 102,
+          "response": "accept"
+        },
+        {
+          "driver_id": 3,
+          "origin": "sobornaya-17",
+          "dropoff": "sovetskaya-17",
+          "has_next": true,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 203,
+          "user_id": 103,
+          "response": "accept"
+        }
+      ],
+      "requests": [
+        {
+          "request_id": 1,
+          "passenger_id": 10,
+          "pickup": "sobornaya-13b",
+          "destination": "sovetskaya-134",
+          "registered_at": 0
+        }
+      ],
+      "delay": null
+    },
+    {
+      "scenario_id": 4,
+      "drivers": [
+        {
+          "driver_id": 1,
+          "origin": "moskovskaya-67",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 201,
+          "user_id": 101,
+          "response": "accept"
+        },
+        {
+          "driver_id": 2,
+          "origin": "lenina-3a",
+          "dropoff": "sovetskaya-17",
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 202,
+          "user_id": 102,
+          "response": "accept"
+        },
+        {
+          "driver_id": 3,
+          "origin": "sobornaya-17",
+          "dropoff": "sovetskaya-17",
+          "has_next": true,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 203,
+          "user_id": 103,
+          "response": "accept"
+        }
+      ],
+      "requests": [
+        {
+          "request_id": 1,
+          "passenger_id": 10,
+          "pickup": "sobornaya-13b",
+          "destination": "sovetskaya-134",
+          "registered_at": 0
+        }
+      ],
+      "delay": {
+        "driver_id": 2,
+        "at_s": 10,
+        "duration_s": 240
+      }
+    },
+    {
+      "scenario_id": 5,
+      "drivers": [
+        {
+          "driver_id": 1,
+          "origin": "sovetskaya-17",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 201,
+          "user_id": 101,
+          "response": "decline"
+        },
+        {
+          "driver_id": 2,
+          "origin": "lenina-3a",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": null,
+          "vehicle_id": 202,
+          "user_id": 102,
+          "response": "silent"
+        },
+        {
+          "driver_id": 3,
+          "origin": "moskovskaya-67",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 203,
+          "user_id": 103,
+          "response": "accept"
+        },
+        {
+          "driver_id": 4,
+          "origin": "zagorodnaya-13",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 204,
+          "user_id": 104,
+          "response": "accept"
+        }
+      ],
+      "requests": [
+        {
+          "request_id": 1,
+          "passenger_id": 10,
+          "pickup": "sobornaya-13b",
+          "destination": "sovetskaya-134",
+          "registered_at": 0
+        }
+      ],
+      "delay": null
+    },
+    {
+      "scenario_id": 6,
+      "drivers": [
+        {
+          "driver_id": 1,
+          "origin": "sovetskaya-17",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 201,
+          "user_id": 101,
+          "response": "accept"
+        },
+        {
+          "driver_id": 2,
+          "origin": "sobornaya-17",
+          "dropoff": "sovetskaya-17",
+          "has_next": true,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 202,
+          "user_id": 102,
+          "response": "accept"
+        }
+      ],
+      "requests": [
+        {
+          "request_id": 1,
+          "passenger_id": 10,
+          "pickup": "sobornaya-13b",
+          "destination": "sovetskaya-134",
+          "registered_at": 0
+        },
+        {
+          "request_id": 2,
+          "passenger_id": 11,
+          "pickup": "sobornaya-13b",
+          "destination": "sovetskaya-134",
+          "registered_at": 0
+        }
+      ],
+      "delay": null
+    },
+    {
+      "scenario_id": 7,
+      "drivers": [
+        {
+          "driver_id": 1,
+          "origin": "zagorodnaya-13",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 201,
+          "user_id": 101,
+          "response": "accept"
+        },
+        {
+          "driver_id": 2,
+          "origin": "sobornaya-13",
+          "dropoff": null,
+          "has_next": false,
+          "age_s": 5,
+          "accuracy_m": 80,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 202,
+          "user_id": 102,
+          "response": "accept"
+        },
+        {
+          "driver_id": 3,
+          "origin": "sovetskaya-18",
+          "dropoff": "sobornaya-17",
+          "has_next": false,
+          "age_s": 45,
+          "accuracy_m": 10,
+          "contact_age_s": 0,
+          "reply_s": 3,
+          "vehicle_id": 203,
+          "user_id": 103,
+          "response": "accept"
+        }
+      ],
+      "requests": [
+        {
+          "request_id": 1,
+          "passenger_id": 10,
+          "pickup": "sobornaya-13b",
+          "destination": "sovetskaya-134",
+          "registered_at": 0
+        }
+      ],
+      "delay": null
+    }
+  ]
+}

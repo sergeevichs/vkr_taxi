@@ -1,0 +1,168 @@
+{
+  "strategies": {
+    "А": {
+      "requests": 8,
+      "assigned": 7,
+      "assignment_rate": 0.875,
+      "arrivals": 7,
+      "without_arrival": 1,
+      "replacements": 0,
+      "mean_to_assignment_s": 5.571429,
+      "mean_wait_s": 203.271429,
+      "forecasts": 7,
+      "mean_error_s": 15.765718,
+      "mean_absolute_error_s": 56.851933
+    },
+    "Б": {
+      "requests": 8,
+      "assigned": 7,
+      "assignment_rate": 0.875,
+      "arrivals": 7,
+      "without_arrival": 1,
+      "replacements": 0,
+      "mean_to_assignment_s": 5.571429,
+      "mean_wait_s": 180.928571,
+      "forecasts": 7,
+      "mean_error_s": 0.0,
+      "mean_absolute_error_s": 0.0
+    },
+    "В": {
+      "requests": 8,
+      "assigned": 7,
+      "assignment_rate": 0.875,
+      "arrivals": 7,
+      "without_arrival": 1,
+      "replacements": 0,
+      "mean_to_assignment_s": 5.571429,
+      "mean_wait_s": 201.471429,
+      "forecasts": 7,
+      "mean_error_s": -34.285714,
+      "mean_absolute_error_s": 34.285714
+    }
+  },
+  "pairs": {
+    "В−Б": {
+      "count": 7,
+      "mean_delta_s": 20.542857,
+      "differences": [
+        {
+          "scenario_id": 1,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 2,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 3,
+          "request_id": 1,
+          "delta_s": -48.1
+        },
+        {
+          "scenario_id": 4,
+          "request_id": 1,
+          "delta_s": 191.9
+        },
+        {
+          "scenario_id": 5,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 6,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 7,
+          "request_id": 1,
+          "delta_s": 0.0
+        }
+      ]
+    },
+    "Б−А": {
+      "count": 7,
+      "mean_delta_s": -22.342857,
+      "differences": [
+        {
+          "scenario_id": 1,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 2,
+          "request_id": 1,
+          "delta_s": -156.4
+        },
+        {
+          "scenario_id": 3,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 4,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 5,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 6,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 7,
+          "request_id": 1,
+          "delta_s": 0.0
+        }
+      ]
+    },
+    "В−А": {
+      "count": 7,
+      "mean_delta_s": -1.8,
+      "differences": [
+        {
+          "scenario_id": 1,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 2,
+          "request_id": 1,
+          "delta_s": -156.4
+        },
+        {
+          "scenario_id": 3,
+          "request_id": 1,
+          "delta_s": -48.1
+        },
+        {
+          "scenario_id": 4,
+          "request_id": 1,
+          "delta_s": 191.9
+        },
+        {
+          "scenario_id": 5,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 6,
+          "request_id": 1,
+          "delta_s": 0.0
+        },
+        {
+          "scenario_id": 7,
+          "request_id": 1,
+          "delta_s": 0.0
+        }
+      ]
+    }
+  }
+}

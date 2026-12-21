@@ -1,0 +1,21 @@
+# В контекст сборки входят только сервер и данные для его запуска.
+*
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!migrations/
+!app/
+!scripts/
+scripts/*
+!scripts/prepare_demo.py
+!scripts/simulator.py
+!data/
+data/*
+!data/*.geojson
+**/__pycache__/
+**/*.py[cod]
+**/.env*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.log

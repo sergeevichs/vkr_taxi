@@ -1,0 +1,574 @@
+{
+  "type": "FeatureCollection",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "sobornaya-7-8",
+      "properties": {
+        "display_address": "Касимов, Соборная площадь, 7/8",
+        "aliases": [
+          "музей",
+          "краеведческий музей",
+          "историко-культурный музей-заповедник",
+          "дом Алянчиковых",
+          "Соборная площадь семь дробь восемь"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/80178099",
+        "source_version": 9,
+        "approach": "https://www.openstreetmap.org/way/80179179",
+        "approach_version": 13,
+        "landmark_source": "https://www.openstreetmap.org/node/3426818403",
+        "address_source": "https://kasmuzey.ru/index.php/o-muzee"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3909675,
+          54.9354678
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sobornaya-13b",
+      "properties": {
+        "display_address": "Касимов, Соборная площадь, 13Б",
+        "aliases": [
+          "музей",
+          "туристский информационный центр",
+          "ТИЦ",
+          "торговый корпус № 1",
+          "торговые ряды",
+          "Соборная площадь тринадцать б"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/101822208",
+        "source_version": 4,
+        "approach": "https://www.openstreetmap.org/way/47293198",
+        "approach_version": 21,
+        "landmark_source": "https://www.openstreetmap.org/node/14075444017",
+        "address_source": "https://kasmuzey.ru/index.php/o-muzee"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3891433,
+          54.9370969
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sobornaya-13",
+      "properties": {
+        "display_address": "Касимов, Соборная площадь, 13",
+        "aliases": [
+          "Соборная площадь тринадцать"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/489376256",
+        "source_version": 1,
+        "approach": "https://www.openstreetmap.org/way/746882031",
+        "approach_version": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.388401,
+          54.9365614
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sovetskaya-134",
+      "properties": {
+        "display_address": "Касимов, Советская улица, 134",
+        "aliases": [
+          "автовокзал",
+          "у автовокзала",
+          "Касимовский автовокзал",
+          "Советская сто тридцать четыре"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/47709973",
+        "source_version": 17,
+        "approach": "https://www.openstreetmap.org/way/1212505410",
+        "approach_version": 1,
+        "address_source": "https://mintrans.gov.ru/file/478067#page=3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4095532,
+          54.9470105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lenina-3",
+      "properties": {
+        "display_address": "Касимов, улица Ленина, 3",
+        "aliases": [
+          "Ленина три",
+          "Пятёрочка"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/266275160",
+        "source_version": 18,
+        "approach": "https://www.openstreetmap.org/way/93178665",
+        "approach_version": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4024384,
+          54.938717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lenina-3a",
+      "properties": {
+        "display_address": "Касимов, улица Ленина, 3А",
+        "aliases": [
+          "Салют",
+          "Ленина три а"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/93178670",
+        "source_version": 20,
+        "approach": "https://www.openstreetmap.org/way/47293201",
+        "approach_version": 29
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4019271,
+          54.9386972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "oktyabrskaya-8",
+      "properties": {
+        "display_address": "Касимов, Октябрьская улица, 8",
+        "aliases": [
+          "Богоявленская церковь",
+          "Октябрьская восемь"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/80183965",
+        "source_version": 20,
+        "approach": "https://www.openstreetmap.org/way/331795875",
+        "approach_version": 3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4039353,
+          54.9250643
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "narimanova-20",
+      "properties": {
+        "display_address": "Касимов, улица Нариманова, 20",
+        "aliases": [
+          "Новая мечеть",
+          "Нариманова двадцать"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/80183986",
+        "source_version": 20,
+        "approach": "https://www.openstreetmap.org/way/266143871",
+        "approach_version": 13
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4068223,
+          54.9314646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "libknekhta-6",
+      "properties": {
+        "display_address": "Касимов, улица Карла Либкнехта, 6",
+        "aliases": [
+          "Центральная библиотека",
+          "библиотека имени Малюгина"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/746882032",
+        "source_version": 24,
+        "approach": "https://www.openstreetmap.org/way/48494910",
+        "approach_version": 24
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3945235,
+          54.9408493
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sovetskaya-17",
+      "properties": {
+        "display_address": "Касимов, Советская улица, 17",
+        "aliases": [
+          "МФЦ",
+          "Мои документы",
+          "Советская семнадцать"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/411231125",
+        "source_version": 4,
+        "approach": "https://www.openstreetmap.org/way/173252547",
+        "approach_version": 17
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3942455,
+          54.9393616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "zagorodnaya-13",
+      "properties": {
+        "display_address": "Касимов, Загородная улица, 13",
+        "aliases": [
+          "больница",
+          "Касимовская ЦРБ",
+          "Загородная тринадцать"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/108770706",
+        "source_version": 23,
+        "approach": "https://www.openstreetmap.org/way/636824298",
+        "approach_version": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3558871,
+          54.9506143
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "moskovskaya-67",
+      "properties": {
+        "display_address": "Касимов, Московская улица, 67",
+        "aliases": [
+          "школа № 4",
+          "Московская шестьдесят семь"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/411130955",
+        "source_version": 3,
+        "approach": "https://www.openstreetmap.org/way/48398500",
+        "approach_version": 22
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3663997,
+          54.946207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "severnaya-1-7",
+      "properties": {
+        "display_address": "Касимов, Северная улица, 1/7",
+        "aliases": [
+          "Магнит",
+          "Северная один дробь семь"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/395945289",
+        "source_version": 5,
+        "approach": "https://www.openstreetmap.org/way/140046392",
+        "approach_version": 20
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3755068,
+          54.9555646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kokoreva-26a",
+      "properties": {
+        "display_address": "Касимов, улица Кокорева, 26А",
+        "aliases": [
+          "Берёзка",
+          "Кокорева двадцать шесть а"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/248801860",
+        "source_version": 16,
+        "approach": "https://www.openstreetmap.org/way/49162863",
+        "approach_version": 27
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4081289,
+          54.9379473
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "naberezhnaya-21",
+      "properties": {
+        "display_address": "Касимов, Набережная улица, 21",
+        "aliases": [
+          "дом Баркова",
+          "Набережная двадцать один"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/594332911",
+        "source_version": 3,
+        "approach": "https://www.openstreetmap.org/way/81644935",
+        "approach_version": 24
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3753062,
+          54.9401279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "naberezhnaya-105",
+      "properties": {
+        "display_address": "Касимов, Набережная улица, 105",
+        "aliases": [
+          "дом Умнова",
+          "Набережная сто пять"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/745669349",
+        "source_version": 2,
+        "approach": "https://www.openstreetmap.org/way/336635171",
+        "approach_version": 13
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4043549,
+          54.921477
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "naberezhnaya-35",
+      "properties": {
+        "display_address": "Касимов, Набережная улица, 35",
+        "aliases": [
+          "дом Качкова",
+          "Набережная тридцать пять"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/594330176",
+        "source_version": 4,
+        "approach": "https://www.openstreetmap.org/way/81644935",
+        "approach_version": 24
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3810142,
+          54.9384241
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sovetskaya-200a",
+      "properties": {
+        "display_address": "Касимов, Советская улица, 200А",
+        "aliases": [
+          "кафе Иволга",
+          "Советская двести а"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/402025650",
+        "source_version": 2,
+        "approach": "https://www.openstreetmap.org/way/402093727",
+        "approach_version": 2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4210773,
+          54.9528844
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "vostochnaya-6",
+      "properties": {
+        "display_address": "Касимов, Восточная улица, 6",
+        "aliases": [
+          "автосервис",
+          "Восточная шесть"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/402041429",
+        "source_version": 3,
+        "approach": "https://www.openstreetmap.org/way/424484678",
+        "approach_version": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4299444,
+          54.9518151
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lenina-15",
+      "properties": {
+        "display_address": "Касимов, улица Ленина, 15",
+        "aliases": [
+          "гостиница Касимов",
+          "Ленина пятнадцать"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/746882005",
+        "source_version": 1,
+        "approach": "https://www.openstreetmap.org/way/112468182",
+        "approach_version": 20
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4056372,
+          54.9368962
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sobornaya-17",
+      "properties": {
+        "display_address": "Касимов, Соборная площадь, 17",
+        "aliases": [
+          "дом Наставиных",
+          "Соборная площадь семнадцать"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/310839025",
+        "source_version": 2,
+        "approach": "https://www.openstreetmap.org/way/591055326",
+        "approach_version": 8
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3902133,
+          54.9379263
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lenina-25",
+      "properties": {
+        "display_address": "Касимов, улица Ленина, 25",
+        "aliases": [
+          "педагогический колледж",
+          "Ленина двадцать пять"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/248918056",
+        "source_version": 3,
+        "approach": "https://www.openstreetmap.org/way/81493849",
+        "approach_version": 20
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.4084473,
+          54.934557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "okruzhnaya-5",
+      "properties": {
+        "display_address": "Касимов, Окружная улица, 5",
+        "aliases": [
+          "На окружной",
+          "Окружная пять"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/301463119",
+        "source_version": 16,
+        "approach": "https://www.openstreetmap.org/way/301463123",
+        "approach_version": 1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3851387,
+          54.9582028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sovetskaya-18",
+      "properties": {
+        "display_address": "Касимов, Советская улица, 18",
+        "aliases": [
+          "нефтегазовый колледж",
+          "Советская восемнадцать"
+        ],
+        "checked_at": "2026-12-15",
+        "source": "https://www.openstreetmap.org/way/80178090",
+        "source_version": 20,
+        "approach": "https://www.openstreetmap.org/way/128606165",
+        "approach_version": 13
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.3953401,
+          54.9393785
+        ]
+      }
+    }
+  ]
+}

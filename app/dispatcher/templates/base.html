@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Диспетчерская{% endblock %} · Такси в Касимове</title>
+  <link rel="stylesheet" href="/dispatcher/style.css">
+</head>
+<body>
+{% macro security(command=false) %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  {% if command %}<input type="hidden" name="request_key" value="{{ request_key() }}">{% endif %}
+{% endmacro %}
+{% macro status(code) -%}
+  <span class="badge {{ code }}">{{ statuses[code] }}</span>
+{%- endmacro %}
+{% macro pager() %}
+  {% if following %}<a class="button secondary more" href="{{ following }}">Следующая страница →</a>{% endif %}
+{% endmacro %}
+<header>
+  <div class="wrap bar">
+    <strong class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="10" fill="#ffce58"/>
+      <path d="M7 17h7v7H7zm7-7h7v7h-7zm7 7h7v7h-7z" fill="#14243b"/>
+    </svg>Такси в Касимове</strong>
+    {% if screen != "login" and csrf_token %}
+    <nav aria-label="Диспетчерская">
+      <a href="/dispatcher/orders" {% if screen in ["orders","order"] %}aria-current="page"{% endif %}>Заказы</a>
+      <a href="/dispatcher/reviews" {% if screen == "reviews" %}aria-current="page"{% endif %}>Заявки и автомобили</a>
+    </nav>
+    <form method="post" action="/dispatcher/logout">{{ security() }}<button class="leave">Выйти</button></form>
+    {% else %}<span>Диспетчерская</span>{% endif %}
+  </div>
+</header>
+<main class="wrap">
+  {% if error %}
+  <div class="error" role="alert" data-code="{{ error.code }}">
+    {% if error.code == "stale_decision" %}Данные изменились. Проверьте обновлённые сведения и подтвердите решение заново.
+    {% else %}{{ error.message }}{% endif %}
+    {% if error.retry_after %}Повторите через {{ error.retry_after }} с.{% endif %}
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

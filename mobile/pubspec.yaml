@@ -1,0 +1,28 @@
+name: kasimov_taxi
+description: "Такси в Касимове"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+  flutter: '>=3.50.3 <3.51.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_map: ^8.4.0
+  flutter_secure_storage: ^11.2.0
+  geolocator: ^14.2.0
+  latlong2: ^0.10.1
+  material_ui: ^1.13.0
+  path_provider: ^2.1.6
+  speech_to_text: ^7.5.0
+  uuid: ^4.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

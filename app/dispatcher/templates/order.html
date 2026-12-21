@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Заказ № {{ order.id }}{% endblock %}
+{% macro measurements(label, info) %}
+<div class="measurements">
+  <strong>{{ label }}</strong>
+  <dl>
+    <dt>До подачи</dt><dd>{{ (info.distance_to_pickup_m|round(1)|string + ' м') if info.distance_to_pickup_m != none else '—' }}</dd>
+    <dt>Точность</dt><dd>{{ (info.accuracy_m|string + ' м') if info.accuracy_m != none else '—' }}</dd>
+    <dt>Измерение</dt><dd>{{ info.measured_at|local_time }}</dd>
+    <dt>Получено</dt><dd>{{ info.received_at|local_time }}</dd>
+    <dt>Связь</dt><dd>{{ info.last_seen_at|local_time }}</dd>
+    <dt>Позиция</dt><dd>{{ 'Пригодна' if info.usable else 'Не подтверждена' }}</dd>
+  </dl>
+</div>
+{% endmacro %}
+{% block content %}
+<a class="back" href="{{ query.location() }}">← К заказам</a>
+<div class="heading">
+  <h1>Заказ № {{ order.id }}</h1>{{ status(order.status) }}
+  <span class="muted">Версия {{ order.version }}</span>
+  <div class="refresh"><small>На {{ now|local_time('%H:%M:%S') }} МСК</small><a href="{{ query.location(order.id) }}">Обновить</a></div>
+</div>
+{% set report = history[-1].OrderEvent if order.dispatcher_reason else none %}
+{% if report or lost %}
+<section class="panel decision">
+  <div class="row"><h2>{{ reasons[order.dispatcher_reason] if report else 'Нет связи' }}</h2>
+  {% if lost and report %}<strong class="warn">Нет связи</strong>{% endif %}</div>
+  {% if report %}
+    <p>Сообщение от {{ report.occurred_at|local_time }}{% if report.reason and order.dispatcher_reason == "breakdown" and report.reason != "breakdown" %} · {{ report.reason }}{% endif %}</p>
+    {% if order.dispatcher_reason == "routing_error" %}
+      <p>Раунд {{ report.evidence.round_no }} · Позиция {{ report.evidence.last_position }} · Использовано повторов {{ report.evidence.routing_retries }}. {{ reasons.get(report.reason, report.reason) }}.</p>
+    {% endif %}
+  {% endif %}
+  {% if linked %}
+    <p>{{ 'Текущий' if related.kind == 'current' else 'Следующий' }} заказ <a href="{{ query.location(linked.id) }}">№ {{ linked.id }}</a> · назначение № {{ related.id }}</p>
+  {% endif %}
+  {% if job and job.kind == 'next' %}
+    <p>Решение принимается в карточке текущего заказа.</p>
+  {% elif job %}
+    <p>Место подачи — {{ order.pickup_address }}. Прибытие — {{ job.arrived_at|local_time }}.</p>
+    <div class="compare">
+      {% if report and report.evidence and 'usable' in report.evidence %}{{ measurements("На момент сообщения",report.evidence) }}{% endif %}
+      {{ measurements("Сейчас",evidence) }}
+    </div>
+  {% endif %}
+  {% if decisions %}
+    <form method="post" action="/dispatcher/orders/{{ order.id }}/resolve{% if '?' in query.location() %}?{{ query.location().split('?')[1] }}{% endif %}">
+      {{ security(true) }}
+      <input type="hidden" name="expected_version" value="{{ order.version }}">
+      {% if job %}<input type="hidden" name="assignment_id" value="{{ job.id }}">{% endif %}
+      {% if 'confirm_breakdown' in decisions or 'confirm_unavailable' in decisions %}
+        <input type="hidden" name="expected_next_assignment_id" value="{{ related.id if related else '' }}">
+      {% endif %}
+      {% if 'confirm_unavailable' in decisions %}
+        <input type="hidden" name="expected_last_seen_at" value="{{ evidence.last_seen_at or '' }}">
+      {% endif %}
+      <fieldset>
+        <legend>Решение по заказу № {{ order.id }}</legend>
+        {% for choice in decisions %}
+        <label class="choice"><input type="radio" name="decision" value="{{ choice }}" required>
+          <span><strong>{{ choices[choice] }}</strong>
+          <small>
+            {% if choice == 'confirm_arrival' %}Время прибытия будет зафиксировано при подтверждении.
+            {% elif choice == 'confirm_no_show' %}Заказ будет отменён по причине неявки.
+            {% elif choice == 'resume_search' %}Сначала проверьте работу OSRM. Подбор продолжится с сохранённой позиции того же раунда.
+            {% elif choice == 'reject_report' %}Назначение останется в силе.{% if order.dispatcher_reason == 'breakdown' %} Машина вернётся в исправные, приём останется выключенным.{% if linked %} Заказ № {{ linked.id }} сохранится.{% endif %}{% endif %}
+            {% else %}
+              {% if choice == 'confirm_unavailable' %}Убедитесь, что водитель не может продолжить поездку. Исправность машины сохранится.{% else %}Машина останется неисправной.{% endif %}
+              Смена закроется. Заказ № {{ order.id }} — {{ statuses[target]|lower }}.{% if linked %} Заказ № {{ linked.id }} — {{ statuses[linked_target]|lower }}.{% endif %}
+            {% endif %}
+          </small></span>
+        </label>
+        {% endfor %}
+      </fieldset>
+      <label>Обоснование решения<textarea name="reason" required rows="2">{{ reason or '' }}</textarea></label>
+      <button>Подтвердить решение по № {{ order.id }}</button>
+    </form>
+  {% endif %}
+</section>
+{% endif %}
+<div class="columns">
+  <div class="stack">
+    <section class="panel">
+      <h2>Маршрут и условия</h2>
+      <div class="route">
+        <p><small>Откуда</small>{{ order.pickup_address }}</p>
+        <p><small>Куда</small>{{ order.dropoff_address }}</p>
+      </div>
+      <div class="fare"><strong>{{ order.price_rub }} ₽</strong> <span>Наличные</span><span>{{ ('%.2f'|format(order.distance_m / 1000))|replace('.', ',') }} км</span></div>
+      <small>Время в пути по расчёту {{ order.duration_s|float|string|replace('.', ',') }} с</small>
+      <small>Расчёт № {{ order.quote_id }} · Тариф {{ order.tariff_version }} · Раунд {{ order.round_no }}</small>
+    </section>
+    <section class="panel">
+      <h2>Назначения</h2>
+      {% for item in jobs|reverse %}
+      <div class="record">
+        <div class="row"><strong>№ {{ item.id }} · {{ item.driver_name }}</strong>
+          <small>{{ 'Закрыто' if item.ended_at else ('Текущее' if item.kind == 'current' else 'Следующее') }}</small></div>
+        <p>{{ item.plate }} · {{ item.make }} {{ item.model }}, {{ item.color }}</p>
+        <dl>
+          <dt>Согласие</dt><dd>{{ item.assigned_at|local_time }}</dd>
+          <dt>Начало подачи</dt><dd>{{ item.current_since|local_time }}</dd>
+          <dt>Прибытие</dt><dd>{{ item.arrived_at|local_time }}</dd>
+          {% if item.ended_at %}<dt>Завершение</dt><dd>{{ item.ended_at|local_time }}</dd>{% endif %}
+        </dl>
+        {% if item.initial_eta_s != none %}<small>Прогноз при согласии {{ item.initial_eta_s|float|string|replace('.', ',') }} с · на {{ item.initial_eta_as_of|local_time('%H:%M:%S') }}</small>{% endif %}
+        {% if not item.ended_at and linked %}<p>Связанный заказ <a href="{{ query.location(linked.id) }}">№ {{ linked.id }}</a></p>{% endif %}
+      </div>
+      {% else %}<p class="muted">Водитель пока не назначен.</p>{% endfor %}
+    </section>
+    <section class="panel">
+      <h2>Предложения</h2>
+      {% for item in offers %}
+      <div class="record">
+        <div class="row"><strong>№ {{ item.id }} · Водитель № {{ item.driver_id }}</strong><span>{{ outcomes[item.outcome] }}</span></div>
+        <small>{{ item.sent_at|local_time }} · Раунд {{ item.round_no }}, позиция {{ item.position }}</small>
+        <small>Срок до {{ item.expires_at|local_time }}{% if item.closed_at %} · Ответ или закрытие в {{ item.closed_at|local_time('%H:%M:%S') }}{% endif %}</small>
+      </div>
+      {% else %}<p class="muted">Предложений ещё не было.</p>{% endfor %}
+    </section>
+  </div>
+  <section class="panel history">
+    <h2>История заказа</h2>
+    <ol>
+      {% for event,name,role in history %}
+      <li>
+        <span class="sequence">{{ event.sequence }}</span>
+        <div>
+          <time>{{ event.occurred_at|local_time }}</time>
+          <h3>{% if event.event_type=='assigned' and event.to_status=='waiting' %}Водитель принял следующий заказ{% else %}{{ events[event.event_type] }}{% endif %}</h3>
+          <small>{% if not event.actor_id %}Система{% elif role=='dispatcher' %}Диспетчер · {{ name }}{% elif event.actor_id==order.passenger_id %}Пассажир · {{ name }}{% else %}Водитель · {{ name }}{% endif %}
+          {% if event.assignment_id %} · Назначение № {{ event.assignment_id }}{% elif event.offer_id %} · Предложение № {{ event.offer_id }}{% endif %}</small>
+          {% if event.reason %}<p>{{ event.reason if role=='dispatcher' else reasons.get(event.reason,event.reason) }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+{% endblock %}

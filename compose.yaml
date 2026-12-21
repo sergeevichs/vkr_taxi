@@ -1,0 +1,109 @@
+services:
+  db:
+    image: postgres:17
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  osrm:
+    build: ./data/osrm
+    ports:
+      - "127.0.0.1:5001:5000"
+
+  api:
+    image: &server_image "${COMPOSE_PROJECT_NAME:-kasimov}-server:local"
+    build: .
+    environment:
+      <<: &server_connection
+        OSRM_URL: http://osrm:5000
+        DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER:?Set POSTGRES_USER}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:?Set POSTGRES_DB}"
+      APP_NAME: ${APP_NAME:-Такси в Касимове}
+      AUTH_SECRET:
+      DEMO_OTP_PHONES: ${DEMO_OTP_PHONES:-[]}
+      DEMO_SIMULATOR: ${DEMO_SIMULATOR:-false}
+    command:
+      - uvicorn
+      - app.main:app
+      - --host=0.0.0.0
+      - --port=8000
+      - --no-access-log
+      - --ssl-certfile=/tls/server.pem
+      - --ssl-keyfile=/tls/server.key
+    ports:
+      - "127.0.0.1:8443:8000"
+    volumes:
+      - type: bind
+        source: ${STAND_DIR:-./.stand}/tls
+        target: /tls
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import ssl, urllib.request;
+          urllib.request.urlopen('https://127.0.0.1:8000/dispatcher/login',
+          context=ssl.create_default_context(cafile='/tls/ca.pem'), timeout=3).close()
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+    depends_on: &server_dependencies
+      osrm:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+
+  worker:
+    image: *server_image
+    pull_policy: never
+    environment: *server_connection
+    depends_on: *server_dependencies
+    command: ["python", "-m", "app.worker"]
+
+  test_db:
+    image: postgres:17
+
+    profiles:
+      - test
+
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: app_test_db
+
+    ports:
+      - "127.0.0.1:5434:5432"
+
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U test -d app_test_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+
+volumes:
+  postgres_data:
+  postgres_test_data:

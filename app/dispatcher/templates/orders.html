@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Заказы{% endblock %}
+{% block content %}
+<div class="heading">
+  <h1>Заказы</h1>
+  <a class="attention" href="/dispatcher/orders?needs_review=true">Нужна проверка →</a>
+  <div class="refresh"><small>На {{ now|local_time('%H:%M:%S') }} МСК</small>
+    <a href="{{ query.location() }}">Обновить</a></div>
+</div>
+<form class="panel filters" method="get" action="/dispatcher/orders">
+  <label>Номер заказа
+    <input type="search" name="order_id" inputmode="numeric" value="{{ query.order_id or '' }}" placeholder="Любой" autofocus>
+  </label>
+  <label>Статус
+    <select name="status"><option value="">Любой</option>
+      {% for code,label in statuses.items() %}<option value="{{ code }}" {% if code == query.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Проверка
+    <select name="needs_review">
+      <option value="">Все заказы</option>
+      <option value="true" {% if query.needs_review is true %}selected{% endif %}>Нужна проверка</option>
+      <option value="false" {% if query.needs_review is false %}selected{% endif %}>Без вопросов</option>
+    </select>
+  </label>
+  <button>Найти</button><a class="reset" href="/dispatcher/orders">Сбросить</a>
+</form>
+{% if rows %}
+<div class="panel table">
+  <table>
+    <thead><tr><th>Заказ</th><th>Статус</th><th>Место подачи</th><th>Машина</th><th>Проверка</th></tr></thead>
+    <tbody>
+    {% for item,plate,lost,last_seen in rows %}
+    <tr>
+      <td><a class="order-link" href="{{ query.location(item.id) }}">№ {{ item.id }}</a>
+        <small>{{ item.created_at|local_time }}</small></td>
+      <td>{{ status(item.status) }}</td><td>{{ item.pickup_address }}</td>
+      <td>{{ plate or '—' }}</td>
+      <td>
+        {% if item.dispatcher_reason %}<strong class="warn">{{ reasons[item.dispatcher_reason] }}</strong>{% endif %}
+        {% if lost %}<a class="warn" href="{{ query.location(item.id) }}">Нет связи</a>
+          <small>Последний контакт {{ last_seen|local_time }}</small>
+        {% elif not item.dispatcher_reason %}—{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{{ pager() }}
+{% else %}<p class="panel empty">По этим условиям заказов нет.</p>{% endif %}
+{% endblock %}

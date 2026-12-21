@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Служебный вход{% endblock %}
+{% block content %}
+<section class="panel login">
+  <span class="eyebrow">Диспетчерская</span>
+  <h1>Служебный вход</h1>
+  {% if challenge_id %}
+  <form method="post" action="/dispatcher/login/verify">
+    {{ security() }}
+    <input type="hidden" name="challenge_id" value="{{ challenge_id }}">
+    <label>Одноразовый код
+      <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required
+        autocomplete="one-time-code" autofocus>
+    </label>
+    <small>Код для выдачи № {{ challenge_id }} доступен в консоли стенда.</small>
+    {% if issued %}<p>Действует до {{ issued.expires_at|local_time('%H:%M:%S') }} МСК.<br>Повтор с {{ issued.resend_at|local_time('%H:%M:%S') }} МСК.</p>{% endif %}
+    <button>Войти</button>
+    <a href="/dispatcher/login">Изменить номер или запросить код ещё раз</a>
+  </form>
+  {% else %}
+  <form method="post" action="/dispatcher/login/request">
+    {{ security() }}
+    <label>Служебный номер
+      <input type="tel" name="phone" autocomplete="tel" placeholder="+7" required autofocus>
+    </label>
+    <small>Только для назначенных диспетчеров учебного стенда.</small>
+    <button>Получить код</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

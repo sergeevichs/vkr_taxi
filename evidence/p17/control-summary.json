@@ -1,0 +1,49 @@
+{
+  "protocol": "V06.1",
+  "mode": "control",
+  "series_id": "control",
+  "app_revision": "control",
+  "catalog_version": "a7950e43340753d3cfe4025b8da948b23a8b215af0c02c27cda9034e06e63be5",
+  "complete": true,
+  "preliminary": false,
+  "missing_attempt_count": 0,
+  "missing_attempts": [],
+  "missing_time_count": 0,
+  "missing_times": [],
+  "methods": {
+    "voice": {
+      "started": 12,
+      "correct": 3,
+      "incorrect": 3,
+      "interrupted": 6,
+      "correct_fraction": 0.25,
+      "redictations": 1,
+      "manual_edits": 2,
+      "reselections": 1,
+      "corrections": 4,
+      "timed_correct": 3,
+      "median_ms": 6000
+    },
+    "keyboard": {
+      "started": 12,
+      "correct": 3,
+      "incorrect": 3,
+      "interrupted": 6,
+      "correct_fraction": 0.25,
+      "redictations": 0,
+      "manual_edits": 1,
+      "reselections": 0,
+      "corrections": 1,
+      "timed_correct": 3,
+      "median_ms": 10000
+    }
+  },
+  "successful_pairs": 3,
+  "timed_pairs": 3,
+  "voice_minus_keyboard_ms": {
+    "Ц1": 1000,
+    "Л1": -4000,
+    "О1": 9000
+  },
+  "median_difference_ms": 1000
+}

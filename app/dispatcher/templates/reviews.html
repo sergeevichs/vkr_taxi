@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Заявки и автомобили{% endblock %}
+{% block content %}
+<div class="heading">
+  <h1>Заявки и автомобили</h1>
+  <div class="refresh"><small>На {{ now|local_time('%H:%M:%S') }} МСК</small><a href="{{ query.location() }}">Обновить</a></div>
+</div>
+<nav class="tabs" aria-label="Тип заявки">
+{% for code, label in [('driver','Водители'),('vehicle','Автомобили')] %}
+  <a href="/dispatcher/reviews?kind={{ code }}{% if query.status %}&amp;status={{ query.status }}{% endif %}" {% if query.kind == code %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
+</nav>
+<form method="get" class="filters compact" action="/dispatcher/reviews">
+  <input type="hidden" name="kind" value="{{ query.kind }}">
+  <label>Статус
+    <select name="status"><option value="">Любой</option>
+      {% for code,label in reviews.items() %}<option value="{{ code }}" {% if query.status==code %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </label>
+  <button class="secondary">Применить</button>
+</form>
+{% set params=query.location().split('?')[1] %}
+{% set car = query.kind == 'vehicle' %}
+{% for row in rows %}
+  {% set item=row.application %}
+  {% set id=item.vehicle_id if car else item.driver_id %}
+  <article class="panel review">
+    <div>
+      <div class="row"><span class="eyebrow">{{ 'Машина' if car else 'Водитель' }} № {{ id }} · Подача {{ item.submission_no }}</span>
+        <span class="badge {{ item.review_status }}">{{ reviews[item.review_status] }}</span></div>
+      {% if car %}<h2>{{ item.plate }} · {{ item.make }} {{ item.model }}</h2>
+      <p>{{ item.color }} · {{ 'Исправна' if item.is_serviceable else 'Неисправна' }} · Редакция {{ row.service_version }}</p>{% endif %}
+      <p><strong>{{ row.name }}</strong> · {{ row.phone }}</p>
+      {% if not row.is_active %}<p class="warn">Учётная запись отключена</p>{% endif %}
+      {% if row.reviewed_by %}<small>Диспетчер № {{ row.reviewed_by }} · {{ row.reviewed_at|local_time }}</small>{% endif %}
+      {% if item.rejection_reason %}<p>Причина отказа — {{ item.rejection_reason }}</p>{% endif %}
+    </div>
+    {% if item.review_status == 'pending' %}
+    <form method="post" action="/dispatcher/{{ 'vehicles' if car else 'drivers' }}/{{ id }}/review?{{ params }}">
+      {{ security(true) }}
+      <input type="hidden" name="submission_no" value="{{ item.submission_no }}">
+      <label>Причина отказа <textarea name="reason" rows="2" placeholder="Обязательна для отказа">{{ reason if failed_id == id else '' }}</textarea></label>
+      <div class="row">
+        {% if row.is_active %}<button name="decision" value="approve">Одобрить</button>{% endif %}
+        <button class="danger" name="decision" value="reject">Отклонить</button>
+      </div>
+    </form>
+    {% elif row.can_inspect %}
+    <form method="post" action="/dispatcher/vehicles/{{ id }}/serviceability?{{ params }}">
+      {{ security(true) }}
+      <input type="hidden" name="expected_service_version" value="{{ row.service_version }}">
+      <button class="{{ 'danger' if item.is_serviceable else 'secondary' }}" name="is_serviceable" value="{{ 'false' if item.is_serviceable else 'true' }}">{{ 'Отметить неисправность' if item.is_serviceable else 'Подтвердить исправность' }}</button>
+    </form>
+    {% elif car and item.review_status == 'approved' %}
+      <p>Проверка исправности станет доступна после закрытия смены и завершения назначений.</p>
+    {% endif %}
+  </article>
+{% else %}<p class="panel empty">По этим условиям заявок нет.</p>{% endfor %}
+{{ pager() }}
+{% endblock %}

@@ -1,0 +1,121 @@
+{"scenario_id": 1, "strategy": "А", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 59.308803883380726}, {"driver_id": 2, "vehicle_id": 202, "eta_s": 120.34946353345056}, {"driver_id": 3, "vehicle_id": 203, "eta_s": 255.02263977583644}, {"driver_id": 4, "vehicle_id": 204, "eta_s": 374.69385926724306}]}
+{"scenario_id": 1, "strategy": "А", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 59.308803883380726, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 1, "strategy": "А", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 59.308803883380726, "road_to_pickup_s": 81.9}
+{"scenario_id": 1, "strategy": "А", "at": 84.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 2, "strategy": "А", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 235.880641211141}, {"driver_id": 2, "vehicle_id": 202, "eta_s": 245.83656166229542}, {"driver_id": 3, "vehicle_id": 203, "eta_s": 374.69385926724306}]}
+{"scenario_id": 2, "strategy": "А", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 235.880641211141, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 2, "strategy": "А", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 235.880641211141, "road_to_pickup_s": 334.5}
+{"scenario_id": 2, "strategy": "А", "at": 337.5, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 3, "strategy": "А", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 255.02263977583644}]}
+{"scenario_id": 3, "strategy": "А", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 255.02263977583644, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 3, "strategy": "А", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 255.02263977583644, "road_to_pickup_s": 190.9}
+{"scenario_id": 3, "strategy": "А", "at": 62.6, "event": "dropoff", "driver_id": 3}
+{"scenario_id": 3, "strategy": "А", "at": 63.9, "event": "dropoff", "driver_id": 2}
+{"scenario_id": 3, "strategy": "А", "at": 193.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 4, "strategy": "А", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 255.02263977583644}]}
+{"scenario_id": 4, "strategy": "А", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 255.02263977583644, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 4, "strategy": "А", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 255.02263977583644, "road_to_pickup_s": 190.9}
+{"scenario_id": 4, "strategy": "А", "at": 10.0, "event": "delay", "driver_id": 2, "duration_s": 240}
+{"scenario_id": 4, "strategy": "А", "at": 62.6, "event": "dropoff", "driver_id": 3}
+{"scenario_id": 4, "strategy": "А", "at": 193.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 5, "strategy": "А", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 59.308803883380726}, {"driver_id": 2, "vehicle_id": 202, "eta_s": 120.34946353345056}, {"driver_id": 3, "vehicle_id": 203, "eta_s": 255.02263977583644}, {"driver_id": 4, "vehicle_id": 204, "eta_s": 374.69385926724306}]}
+{"scenario_id": 5, "strategy": "А", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 59.308803883380726, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 5, "strategy": "А", "at": 3.0, "event": "declined", "driver_id": 1, "request_id": 1, "offer_id": 1}
+{"scenario_id": 5, "strategy": "А", "at": 3.0, "event": "offered", "request_id": 1, "offer_id": 2, "position": 2, "eta_s": 120.34946353345056, "expires_at": 18.0, "driver_id": 2, "vehicle_id": 202}
+{"scenario_id": 5, "strategy": "А", "at": 18.0, "event": "expired", "driver_id": 2, "request_id": 1, "offer_id": 2}
+{"scenario_id": 5, "strategy": "А", "at": 18.0, "event": "offered", "request_id": 1, "offer_id": 3, "position": 3, "eta_s": 255.02263977583644, "expires_at": 33.0, "driver_id": 3, "vehicle_id": 203}
+{"scenario_id": 5, "strategy": "А", "at": 21.0, "event": "accepted", "request_id": 1, "driver_id": 3, "offer_id": 3, "assignment_id": 1, "kind": "current", "forecast_s": 255.02263977583644, "road_to_pickup_s": 190.9}
+{"scenario_id": 5, "strategy": "А", "at": 211.9, "event": "arrived", "driver_id": 3, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 6, "strategy": "А", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 59.308803883380726}]}
+{"scenario_id": 6, "strategy": "А", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 59.308803883380726, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 6, "strategy": "А", "at": 0.0, "event": "ranked", "request_id": 2, "candidates": []}
+{"scenario_id": 6, "strategy": "А", "at": 0.0, "event": "unfulfilled", "request_id": 2, "reason": "no_driver"}
+{"scenario_id": 6, "strategy": "А", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 59.308803883380726, "road_to_pickup_s": 81.9}
+{"scenario_id": 6, "strategy": "А", "at": 62.6, "event": "dropoff", "driver_id": 2}
+{"scenario_id": 6, "strategy": "А", "at": 84.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 7, "strategy": "А", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 374.69385926724306}]}
+{"scenario_id": 7, "strategy": "А", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 374.69385926724306, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 7, "strategy": "А", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 374.69385926724306, "road_to_pickup_s": 312.9}
+{"scenario_id": 7, "strategy": "А", "at": 60.0, "event": "dropoff", "driver_id": 3}
+{"scenario_id": 7, "strategy": "А", "at": 315.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 1, "strategy": "Б", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 81.9}, {"driver_id": 2, "vehicle_id": 202, "eta_s": 135.2}, {"driver_id": 3, "vehicle_id": 203, "eta_s": 190.9}, {"driver_id": 4, "vehicle_id": 204, "eta_s": 312.9}]}
+{"scenario_id": 1, "strategy": "Б", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 81.9, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 1, "strategy": "Б", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 81.9, "road_to_pickup_s": 81.9}
+{"scenario_id": 1, "strategy": "Б", "at": 84.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 2, "strategy": "Б", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 2, "vehicle_id": 202, "eta_s": 178.1}, {"driver_id": 3, "vehicle_id": 203, "eta_s": 312.9}, {"driver_id": 1, "vehicle_id": 201, "eta_s": 334.5}]}
+{"scenario_id": 2, "strategy": "Б", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 178.1, "expires_at": 15.0, "driver_id": 2, "vehicle_id": 202}
+{"scenario_id": 2, "strategy": "Б", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 2, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 178.1, "road_to_pickup_s": 178.1}
+{"scenario_id": 2, "strategy": "Б", "at": 181.1, "event": "arrived", "driver_id": 2, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 3, "strategy": "Б", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 190.9}]}
+{"scenario_id": 3, "strategy": "Б", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 190.9, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 3, "strategy": "Б", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 190.9, "road_to_pickup_s": 190.9}
+{"scenario_id": 3, "strategy": "Б", "at": 62.6, "event": "dropoff", "driver_id": 3}
+{"scenario_id": 3, "strategy": "Б", "at": 63.9, "event": "dropoff", "driver_id": 2}
+{"scenario_id": 3, "strategy": "Б", "at": 193.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 4, "strategy": "Б", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 190.9}]}
+{"scenario_id": 4, "strategy": "Б", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 190.9, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 4, "strategy": "Б", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 190.9, "road_to_pickup_s": 190.9}
+{"scenario_id": 4, "strategy": "Б", "at": 10.0, "event": "delay", "driver_id": 2, "duration_s": 240}
+{"scenario_id": 4, "strategy": "Б", "at": 62.6, "event": "dropoff", "driver_id": 3}
+{"scenario_id": 4, "strategy": "Б", "at": 193.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 5, "strategy": "Б", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 81.9}, {"driver_id": 2, "vehicle_id": 202, "eta_s": 135.2}, {"driver_id": 3, "vehicle_id": 203, "eta_s": 190.9}, {"driver_id": 4, "vehicle_id": 204, "eta_s": 312.9}]}
+{"scenario_id": 5, "strategy": "Б", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 81.9, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 5, "strategy": "Б", "at": 3.0, "event": "declined", "driver_id": 1, "request_id": 1, "offer_id": 1}
+{"scenario_id": 5, "strategy": "Б", "at": 3.0, "event": "offered", "request_id": 1, "offer_id": 2, "position": 2, "eta_s": 135.2, "expires_at": 18.0, "driver_id": 2, "vehicle_id": 202}
+{"scenario_id": 5, "strategy": "Б", "at": 18.0, "event": "expired", "driver_id": 2, "request_id": 1, "offer_id": 2}
+{"scenario_id": 5, "strategy": "Б", "at": 18.0, "event": "offered", "request_id": 1, "offer_id": 3, "position": 3, "eta_s": 190.9, "expires_at": 33.0, "driver_id": 3, "vehicle_id": 203}
+{"scenario_id": 5, "strategy": "Б", "at": 21.0, "event": "accepted", "request_id": 1, "driver_id": 3, "offer_id": 3, "assignment_id": 1, "kind": "current", "forecast_s": 190.9, "road_to_pickup_s": 190.9}
+{"scenario_id": 5, "strategy": "Б", "at": 211.9, "event": "arrived", "driver_id": 3, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 6, "strategy": "Б", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 81.9}]}
+{"scenario_id": 6, "strategy": "Б", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 81.9, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 6, "strategy": "Б", "at": 0.0, "event": "ranked", "request_id": 2, "candidates": []}
+{"scenario_id": 6, "strategy": "Б", "at": 0.0, "event": "unfulfilled", "request_id": 2, "reason": "no_driver"}
+{"scenario_id": 6, "strategy": "Б", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 81.9, "road_to_pickup_s": 81.9}
+{"scenario_id": 6, "strategy": "Б", "at": 62.6, "event": "dropoff", "driver_id": 2}
+{"scenario_id": 6, "strategy": "Б", "at": 84.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 7, "strategy": "Б", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 312.9}]}
+{"scenario_id": 7, "strategy": "Б", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 312.9, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 7, "strategy": "Б", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 312.9, "road_to_pickup_s": 312.9}
+{"scenario_id": 7, "strategy": "Б", "at": 60.0, "event": "dropoff", "driver_id": 3}
+{"scenario_id": 7, "strategy": "Б", "at": 315.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 1, "strategy": "В", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 81.9}, {"driver_id": 2, "vehicle_id": 202, "eta_s": 135.2}, {"driver_id": 3, "vehicle_id": 203, "eta_s": 190.9}, {"driver_id": 4, "vehicle_id": 204, "eta_s": 312.9}]}
+{"scenario_id": 1, "strategy": "В", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 81.9, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 1, "strategy": "В", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 81.9, "road_to_pickup_s": 81.9}
+{"scenario_id": 1, "strategy": "В", "at": 84.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 2, "strategy": "В", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 2, "vehicle_id": 202, "eta_s": 178.1}, {"driver_id": 3, "vehicle_id": 203, "eta_s": 312.9}, {"driver_id": 1, "vehicle_id": 201, "eta_s": 334.5}]}
+{"scenario_id": 2, "strategy": "В", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 178.1, "expires_at": 15.0, "driver_id": 2, "vehicle_id": 202}
+{"scenario_id": 2, "strategy": "В", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 2, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 178.1, "road_to_pickup_s": 178.1}
+{"scenario_id": 2, "strategy": "В", "at": 181.1, "event": "arrived", "driver_id": 2, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 3, "strategy": "В", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 2, "vehicle_id": 202, "eta_s": 145.8}, {"driver_id": 1, "vehicle_id": 201, "eta_s": 190.9}]}
+{"scenario_id": 3, "strategy": "В", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 145.8, "expires_at": 15.0, "driver_id": 2, "vehicle_id": 202}
+{"scenario_id": 3, "strategy": "В", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 2, "offer_id": 1, "assignment_id": 1, "kind": "next", "forecast_s": 142.8, "road_to_pickup_s": 81.9}
+{"scenario_id": 3, "strategy": "В", "at": 62.6, "event": "dropoff", "driver_id": 3}
+{"scenario_id": 3, "strategy": "В", "at": 63.9, "event": "dropoff", "driver_id": 2}
+{"scenario_id": 3, "strategy": "В", "at": 145.8, "event": "arrived", "driver_id": 2, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 4, "strategy": "В", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 2, "vehicle_id": 202, "eta_s": 145.8}, {"driver_id": 1, "vehicle_id": 201, "eta_s": 190.9}]}
+{"scenario_id": 4, "strategy": "В", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 145.8, "expires_at": 15.0, "driver_id": 2, "vehicle_id": 202}
+{"scenario_id": 4, "strategy": "В", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 2, "offer_id": 1, "assignment_id": 1, "kind": "next", "forecast_s": 142.8, "road_to_pickup_s": 81.9}
+{"scenario_id": 4, "strategy": "В", "at": 10.0, "event": "delay", "driver_id": 2, "duration_s": 240}
+{"scenario_id": 4, "strategy": "В", "at": 62.6, "event": "dropoff", "driver_id": 3}
+{"scenario_id": 4, "strategy": "В", "at": 303.9, "event": "dropoff", "driver_id": 2}
+{"scenario_id": 4, "strategy": "В", "at": 385.8, "event": "arrived", "driver_id": 2, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 5, "strategy": "В", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 81.9}, {"driver_id": 2, "vehicle_id": 202, "eta_s": 135.2}, {"driver_id": 3, "vehicle_id": 203, "eta_s": 190.9}, {"driver_id": 4, "vehicle_id": 204, "eta_s": 312.9}]}
+{"scenario_id": 5, "strategy": "В", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 81.9, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 5, "strategy": "В", "at": 3.0, "event": "declined", "driver_id": 1, "request_id": 1, "offer_id": 1}
+{"scenario_id": 5, "strategy": "В", "at": 3.0, "event": "offered", "request_id": 1, "offer_id": 2, "position": 2, "eta_s": 135.2, "expires_at": 18.0, "driver_id": 2, "vehicle_id": 202}
+{"scenario_id": 5, "strategy": "В", "at": 18.0, "event": "expired", "driver_id": 2, "request_id": 1, "offer_id": 2}
+{"scenario_id": 5, "strategy": "В", "at": 18.0, "event": "offered", "request_id": 1, "offer_id": 3, "position": 3, "eta_s": 190.9, "expires_at": 33.0, "driver_id": 3, "vehicle_id": 203}
+{"scenario_id": 5, "strategy": "В", "at": 21.0, "event": "accepted", "request_id": 1, "driver_id": 3, "offer_id": 3, "assignment_id": 1, "kind": "current", "forecast_s": 190.9, "road_to_pickup_s": 190.9}
+{"scenario_id": 5, "strategy": "В", "at": 211.9, "event": "arrived", "driver_id": 3, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 6, "strategy": "В", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 81.9}]}
+{"scenario_id": 6, "strategy": "В", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 81.9, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 6, "strategy": "В", "at": 0.0, "event": "ranked", "request_id": 2, "candidates": []}
+{"scenario_id": 6, "strategy": "В", "at": 0.0, "event": "unfulfilled", "request_id": 2, "reason": "no_driver"}
+{"scenario_id": 6, "strategy": "В", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 81.9, "road_to_pickup_s": 81.9}
+{"scenario_id": 6, "strategy": "В", "at": 62.6, "event": "dropoff", "driver_id": 2}
+{"scenario_id": 6, "strategy": "В", "at": 84.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
+{"scenario_id": 7, "strategy": "В", "at": 0.0, "event": "ranked", "request_id": 1, "candidates": [{"driver_id": 1, "vehicle_id": 201, "eta_s": 312.9}]}
+{"scenario_id": 7, "strategy": "В", "at": 0.0, "event": "offered", "request_id": 1, "offer_id": 1, "position": 1, "eta_s": 312.9, "expires_at": 15.0, "driver_id": 1, "vehicle_id": 201}
+{"scenario_id": 7, "strategy": "В", "at": 3.0, "event": "accepted", "request_id": 1, "driver_id": 1, "offer_id": 1, "assignment_id": 1, "kind": "current", "forecast_s": 312.9, "road_to_pickup_s": 312.9}
+{"scenario_id": 7, "strategy": "В", "at": 60.0, "event": "dropoff", "driver_id": 3}
+{"scenario_id": 7, "strategy": "В", "at": 315.9, "event": "arrived", "driver_id": 1, "request_id": 1, "assignment_id": 1}
